@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - OmegaTrack{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-950 text-slate-100 flex flex-col md:flex-row">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-full md:w-64 bg-slate-900 border-r border-slate-800 p-5 flex flex-col justify-between shrink-0">
+        <div>
+            <!-- LOGO HEADER -->
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-black text-white shadow-lg shadow-cyan-500/20 text-lg">
+                    Ω
+                </div>
+                <div>
+                    <h1 class="text-base font-bold text-white leading-tight">OmegaTrack</h1>
+                    <p class="text-xs text-cyan-400 font-medium">{{ current_user.role }} Portal</p>
+                </div>
+            </div>
+
+            <!-- PROFILE BRIEF -->
+            <div class="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl mb-6">
+                <p class="text-xs text-slate-400">Signed in as:</p>
+                <p class="text-sm font-semibold text-white truncate">{{ current_user.username }}</p>
+                <span class="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold bg-cyan-500/10 text-cyan-400 rounded-full border border-cyan-500/20">
+                    {{ current_user.branch }}
+                </span>
+            </div>
+
+            <!-- NAVIGATION LINKS -->
+            <nav class="space-y-1.5 text-xs font-medium">
+                <a href="/dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 transition-all">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    Overview
+                </a>
+                {% if current_user.role in ['Owner', 'Branch Manager'] %}
+                <button onclick="document.getElementById('staffModal').classList.remove('hidden')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all text-left">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    Add Staff Member
+                </button>
+                <button onclick="document.getElementById('productModal').classList.remove('hidden')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all text-left">
+                    <i data-lucide="package-plus" class="w-4 h-4"></i>
+                    Add Product
+                </button>
+                {% endif %}
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800">
+            <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-400 hover:bg-rose-500/10 transition-all text-xs font-medium">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 p-4 md:p-8 overflow-x-hidden">
+        
+        <!-- TOP HEADER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl font-extrabold text-white">
+                    {% if current_user.role == 'Owner' %}
+                        Business Owner Command Center
+                    {% else %}
+                        Staff Operations Workspace
+                    {% endif %}
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Real-time store management and inventory monitoring system.</p>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex items-center gap-3">
+                {% if current_user.role in ['Owner', 'Branch Manager'] %}
+                <button onclick="document.getElementById('productModal').classList.remove('hidden')" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-lg text-xs font-semibold shadow-lg shadow-cyan-500/20 flex items-center gap-2 transition-all">
+                    <i data-lucide="plus" class="w-4 h-4"></i> New Stock Item
+                </button>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-6 p-4 rounded-xl text-xs font-semibold flex items-center justify-between border {% if category == 'danger' %}bg-rose-500/10 border-rose-500/30 text-rose-400{% elif category == 'success' %}bg-emerald-500/10 border-emerald-500/30 text-emerald-400{% else %}bg-cyan-500/10 border-cyan-500/30 text-cyan-400{% endif %}">
+                        <span>{{ message }}</span>
+                        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">✕</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- OWNER-SPECIFIC METRICS (VISIBLE TO OWNERS/MANAGERS) -->
+        {% if current_user.role in ['Owner', 'Branch Manager'] %}
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                    <span>Total Store Revenue</span>
+                    <i data-lucide="wallet" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+                <div class="text-2xl font-black text-white">₦{{ "{:,.2f}".format(total_revenue) }}</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                    <span>POS / Bank Transfers</span>
+                    <i data-lucide="credit-card" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+                <div class="text-2xl font-black text-white">₦{{ "{:,.2f}".format(pos_revenue) }}</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                    <span>Cash Receipts</span>
+                    <i data-lucide="banknote" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+                <div class="text-2xl font-black text-white">₦{{ "{:,.2f}".format(cash_revenue) }}</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+                    <span>Credit / Debt Accounts</span>
+                    <i data-lucide="alert-circle" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <div class="text-2xl font-black text-white">₦{{ "{:,.2f}".format(credit_revenue) }}</div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- INVENTORY FILTER & SEARCH TOOLBAR -->
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-8">
+            <form method="GET" action="/dashboard" class="flex flex-col md:flex-row items-center gap-4">
+                <div class="relative flex-1 w-full">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-500"></i>
+                    <input type="text" name="search" value="{{ search_query }}" placeholder="Search products by title..." class="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-4 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                </div>
+                
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <select name="category" onchange="this.form.submit()" class="bg-slate-950 border border-slate-800 text-xs text-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-cyan-500 w-full md:w-auto">
+                        <option value="All">All Categories</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <a href="/dashboard" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition-all">Reset</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- INVENTORY MANAGEMENT TABLE -->
+        <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden mb-8">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i data-lucide="box" class="w-4 h-4 text-cyan-400"></i> Active Inventory Items
+                </h3>
+                <span class="text-xs text-slate-400">{{ products|length }} Items Listed</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                        <tr>
+                            <th class="p-3.5">Product Name</th>
+                            <th class="p-3.5">Category</th>
+                            <th class="p-3.5">Branch</th>
+                            <th class="p-3.5">Price</th>
+                            <th class="p-3.5">Quantity</th>
+                            <th class="p-3.5 text-right">Quick Sale</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        {% if products %}
+                            {% for p in products %}
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="p-3.5 font-semibold text-white">{{ p.name }}</td>
+                                <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px]">{{ p.category }}</span></td>
+                                <td class="p-3.5 text-slate-400">{{ p.branch }}</td>
+                                <td class="p-3.5 font-bold text-cyan-400">₦{{ "{:,.2f}".format(p.price) }}</td>
+                                <td class="p-3.5">
+                                    {% if p.quantity <= p.low_stock_threshold %}
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-bold border border-rose-500/20">{{ p.quantity }} (Low)</span>
+                                    {% else %}
+                                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">{{ p.quantity }} Units</span>
+                                    {% endif %}
+                                </td>
+                                <td class="p-3.5 text-right">
+                                    <form action="/product/sell/{{ p.id }}" method="POST" class="inline-flex items-center gap-2 justify-end">
+                                        <input type="number" name="quantity" min="1" max="{{ p.quantity }}" value="1" class="w-14 bg-slate-950 border border-slate-800 rounded px-2 py-1 text-center text-xs text-white">
+                                        <select name="payment_method" class="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300">
+                                            <option value="Cash">Cash</option>
+                                            <option value="POS Transfer">POS</option>
+                                            <option value="Credit/Debt">Credit</option>
+                                        </select>
+                                        <button type="submit" class="px-2.5 py-1 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded text-xs transition-all">Sell</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="p-8 text-center text-slate-500">No products found matching your inventory criteria.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REGISTERED STAFF LIST (OWNER/MANAGER ONLY) -->
+        {% if current_user.role in ['Owner', 'Branch Manager'] %}
+        <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4 text-cyan-400"></i> Store Team & Staff Roster
+                </h3>
+                <button onclick="document.getElementById('staffModal').classList.remove('hidden')" class="text-xs text-cyan-400 hover:underline font-semibold">+ Add Staff</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                        <tr>
+                            <th class="p-3.5">Username / Email</th>
+                            <th class="p-3.5">Role</th>
+                            <th class="p-3.5">Assigned Branch</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        {% for u in users %}
+                        <tr class="hover:bg-slate-800/40">
+                            <td class="p-3.5 font-medium text-white">{{ u.username }}</td>
+                            <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 font-semibold border border-cyan-500/20 text-[10px]">{{ u.role }}</span></td>
+                            <td class="p-3.5 text-slate-400">{{ u.branch }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {% endif %}
+
+    </main>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div id="productModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white">Add New Product</h3>
+            <button onclick="document.getElementById('productModal').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <form action="/product/add" method="POST" class="space-y-3 text-xs">
+            <div>
+                <label class="block text-slate-300 mb-1">Product Title</label>
+                <input type="text" name="name" required placeholder="e.g. Rice 50kg" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+            </div>
+            <div>
+                <label class="block text-slate-300 mb-1">Category</label>
+                <input type="text" name="category" required placeholder="e.g. Groceries" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-slate-300 mb-1">Quantity</label>
+                    <input type="number" name="quantity" required placeholder="10" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">Price (₦)</label>
+                    <input type="number" step="0.01" name="price" required placeholder="1500.00" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+                </div>
+            </div>
+            <div>
+                <label class="block text-slate-300 mb-1">Branch</label>
+                <input type="text" name="branch" value="{{ current_user.branch }}" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold rounded-lg shadow-lg shadow-cyan-500/20 transition-all mt-2">
+                Save Product
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ADD STAFF MODAL -->
+<div id="staffModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white">Create Staff Member Account</h3>
+            <button onclick="document.getElementById('staffModal').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <form action="/create-staff" method="POST" class="space-y-3 text-xs">
+            <div>
+                <label class="block text-slate-300 mb-1">Full Name</label>
+                <input type="text" name="full_name" required placeholder="John Doe" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+            </div>
+            <div>
+                <label class="block text-slate-300 mb-1">Role / Privilege</label>
+                <select name="role" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+                    <option value="Branch Manager">Branch Manager</option>
+                    <option value="Cashier">Cashier</option>
+                    <option value="Inventory Officer">Inventory Officer</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-slate-300 mb-1">Branch</label>
+                <input type="text" name="branch" value="{{ current_user.branch }}" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+            </div>
+            <div>
+                <label class="block text-slate-300 mb-1">Default Password</label>
+                <input type="password" name="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-cyan-500">
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold rounded-lg shadow-lg shadow-cyan-500/20 transition-all mt-2">
+                Create Account
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

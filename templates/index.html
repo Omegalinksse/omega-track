@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Global Responsive Sticky Navbar -->
+<header class="w-full border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">OmegaTrack</span>
+        </div>
+
+        <!-- Desktop Navigation (Hidden on Mobile) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+            <a href="#features" class="hover:text-cyan-400 transition-colors">Features</a>
+            <a href="#analytics" class="hover:text-cyan-400 transition-colors">POS & Sync</a>
+            <a href="#pricing" class="hover:text-cyan-400 transition-colors">Pricing</a>
+            <a href="#about" class="hover:text-cyan-400 transition-colors">Company & Contact</a>
+        </nav>
+
+        <!-- Desktop Header Action Buttons (Hidden on Mobile) -->
+        <div class="hidden md:flex items-center gap-3 sm:gap-4">
+            <button onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-medium text-slate-300 hover:text-white transition-colors">Sign In</button>
+            <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-xl shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 transition-all transform hover:-translate-y-0.5">
+                Get Started Free
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu Button (Visible ONLY on Mobile Screen sizes) -->
+        <div class="flex md:hidden items-center">
+            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2.5 text-slate-300 hover:text-white rounded-xl bg-slate-900 border border-slate-800 focus:outline-none">
+                <i id="menuIcon" data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer Dropdown -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-slate-800/80 bg-slate-950/95 px-4 pt-3 pb-6 space-y-2 transition-all duration-300">
+        <a href="#features" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Features</a>
+        <a href="#analytics" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">POS & Stock Sync</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Pricing Plans</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Company & Contact</a>
+        
+        <div class="pt-4 border-t border-slate-800/80 flex flex-col gap-3">
+            <button onclick="toggleMobileMenu(); openAuthModal('login');" class="w-full py-3 text-center font-medium text-slate-300 border border-slate-800 rounded-xl bg-slate-900 hover:bg-slate-800 transition-colors">Sign In</button>
+            <button onclick="toggleMobileMenu(); openAuthModal('register');" class="w-full py-3 text-center font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl shadow-lg shadow-cyan-500/20">Register Business Free</button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="relative pt-12 pb-20 lg:pt-24 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs sm:text-sm font-semibold mb-8 shadow-inner">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Multi-Branch Enterprise POS Solution
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-none max-w-5xl mx-auto">
+            Eliminate Stock Leakage & Streamline <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">Retail Operations</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+            Gain full administrative sovereignty over your branches, inventory, cashiers, and revenue metrics in real-time. Built specifically to eliminate cashier fraud and stock discrepancies.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold rounded-xl text-base shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                <span>Register Business Free</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+            <a href="#features" class="w-full sm:w-auto px-8 py-4 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-base transition-colors flex items-center justify-center">
+                Explore Platform Capabilities
+            </a>
+        </div>
+
+        <!-- Dashboard Preview Feature Card -->
+        <div id="analytics" class="mt-16 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-2xl p-4 sm:p-6 shadow-2xl max-w-5xl mx-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6 text-xs text-slate-400">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                    <span class="ml-2 font-mono text-slate-500">omegatrack.live/admin/dashboard</span>
+                </div>
+                <span class="hidden sm:inline-block bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-md border border-emerald-500/20 font-medium">Real-Time Sync Active</span>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-slate-950/80 border border-slate-800/80 p-4 rounded-xl text-left">
+                    <span class="text-xs text-slate-400">Total Recorded Sales</span>
+                    <p class="text-lg sm:text-2xl font-bold text-cyan-400 mt-1">₦4,850,000.00</p>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800/80 p-4 rounded-xl text-left">
+                    <span class="text-xs text-slate-400">POS Transfers</span>
+                    <p class="text-lg sm:text-2xl font-bold text-blue-400 mt-1">₦2,100,000.00</p>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800/80 p-4 rounded-xl text-left">
+                    <span class="text-xs text-slate-400">Cash Collections</span>
+                    <p class="text-lg sm:text-2xl font-bold text-emerald-400 mt-1">₦2,450,000.00</p>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800/80 p-4 rounded-xl text-left">
+                    <span class="text-xs text-slate-400">Store Debts</span>
+                    <p class="text-lg sm:text-2xl font-bold text-rose-400 mt-1">₦300,000.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CORE FEATURES GRID -->
+<section id="features" class="py-20 border-t border-slate-800/80 bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Engineered for Maximum Retail Security</h2>
+            <p class="mt-4 text-slate-400">Every feature is designed to protect inventory, maintain financial integrity, and give business owners master control.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl border border-slate-800 bg-slate-950/60 hover:border-cyan-500/50 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-6">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Owner-Staff Hierarchy</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Business owners hold master privileges to add or manage multiple cashiers and managers, assign store outlets, and reset credentials instantly.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl border border-slate-800 bg-slate-950/60 hover:border-cyan-500/50 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6">
+                    <i data-lucide="package-search" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Leakage & Stock Audits</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Detect inventory discrepancies instantly. Real-time audit triggers notify owners when low-stock parameters or unsanctioned inventory edits occur.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl border border-slate-800 bg-slate-950/60 hover:border-cyan-500/50 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6">
+                    <i data-lucide="credit-card" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Reconciliation Engine</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Match cashier shift reports against POS receipts, cash drawer tallies, and store debts to eliminate daily closing discrepancies.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING TIERS -->
+<section id="pricing" class="py-20 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Transparent & Scalable Pricing</h2>
+            <p class="mt-4 text-slate-400">Choose a plan that fits your retail operational scale.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Basic Tier -->
+            <div class="p-8 rounded-2xl border border-slate-800 bg-slate-900/50 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Single Store</h3>
+                    <p class="text-slate-400 text-xs mt-1">For small supermarkets or pharmacies</p>
+                    <div class="mt-6 text-3xl font-black text-white">₦15,000 <span class="text-sm text-slate-500 font-normal">/ month</span></div>
+                    <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> 1 Business Outlet</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Up to 3 Staff Accounts</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Real-time Stock Tracking</li>
+                    </ul>
+                </div>
+                <button onclick="openAuthModal('register')" class="mt-8 w-full py-3 border border-cyan-500/40 hover:bg-cyan-500/10 text-cyan-400 font-semibold rounded-xl text-sm transition-colors">Select Single Store</button>
+            </div>
+
+            <!-- Pro Tier (Featured) -->
+            <div class="p-8 rounded-2xl border-2 border-cyan-500 bg-slate-900/90 relative shadow-2xl shadow-cyan-950/50 flex flex-col justify-between transform md:-translate-y-2">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-500 text-slate-950 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Most Popular</span>
+                <div>
+                    <h3 class="text-lg font-bold text-white">Multi-Branch Growth</h3>
+                    <p class="text-slate-400 text-xs mt-1">For growing multi-outlet chains</p>
+                    <div class="mt-6 text-3xl font-black text-white">₦35,000 <span class="text-sm text-slate-500 font-normal">/ month</span></div>
+                    <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Up to 5 Outlets</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Unlimited Cashier Accounts</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Owner Credential Reset Privileges</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Advanced Audit Logs</li>
+                    </ul>
+                </div>
+                <button onclick="openAuthModal('register')" class="mt-8 w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold rounded-xl text-sm shadow-lg shadow-cyan-500/25 transition-all">Start 14-Day Free Trial</button>
+            </div>
+
+            <!-- Enterprise Tier -->
+            <div class="p-8 rounded-2xl border border-slate-800 bg-slate-900/50 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Enterprise Network</h3>
+                    <p class="text-slate-400 text-xs mt-1">For large franchise networks</p>
+                    <div class="mt-6 text-3xl font-black text-white">Custom <span class="text-sm text-slate-500 font-normal">/ annual</span></div>
+                    <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Unlimited Outlets & Staff</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Dedicated Database Instance</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> 24/7 Priority Support</li>
+                    </ul>
+                </div>
+                <a href="#about" class="mt-8 w-full py-3 border border-slate-700 hover:border-slate-600 text-slate-300 font-semibold rounded-xl text-sm transition-colors text-center block">Contact Sales Team</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPANY & CONTACT FOOTER -->
+<footer id="about" class="border-t border-slate-800 bg-slate-950 py-16 text-slate-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div>
+            <span class="text-xl font-bold text-white">OmegaTrack</span>
+            <p class="mt-3 text-xs text-slate-500 leading-relaxed">
+                Empowering businesses with enterprise multi-tenant POS security, stock protection, and administrative operational control.
+            </p>
+        </div>
+        <div>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Product</h4>
+            <ul class="space-y-2 text-xs">
+                <li><a href="#features" class="hover:text-cyan-400">Stock Audits</a></li>
+                <li><a href="#analytics" class="hover:text-cyan-400">Reconciliation</a></li>
+                <li><a href="#pricing" class="hover:text-cyan-400">Pricing Plans</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Company Details</h4>
+            <ul class="space-y-2 text-xs text-slate-400">
+                <li class="flex items-center gap-2"><i data-lucide="building" class="w-4 h-4 text-cyan-400"></i> Registered Business Systems</li>
+                <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i> support@omegatrack.live</li>
+                <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i> +234 (0) 800 OMEGATRACK</li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Quick Sign In</h4>
+            <button onclick="openAuthModal('login')" class="w-full py-2.5 bg-slate-900 border border-slate-800 text-slate-200 rounded-lg text-xs font-medium hover:border-slate-700 transition-colors">Access Portal</button>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 mt-12 pt-6 text-xs text-slate-600 flex justify-between">
+        <p>&copy; 2026 OmegaTrack Inc. All rights reserved.</p>
+        <p>Built for desktop & mobile resolution adaptability.</p>
+    </div>
+</footer>
+{% endblock %}

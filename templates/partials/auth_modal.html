@@ -1,0 +1,118 @@
+<div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden transition-opacity duration-300">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+        
+        <!-- Close Button -->
+        <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-500 hover:text-slate-300 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Tab Header Controls -->
+        <div id="modalTabHeaders" class="flex border-b border-slate-800 mb-6">
+            <button id="modalTabLogin" onclick="switchTab('login')" class="flex-1 pb-3 text-sm font-semibold text-cyan-400 border-b-2 border-cyan-400 transition-all">Sign In</button>
+            <button id="modalTabRegister" onclick="switchTab('register')" class="flex-1 pb-3 text-sm font-semibold text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-all">Register Business</button>
+        </div>
+
+        <!-- 1. LOGIN FORM -->
+        <form id="modalLoginForm" action="/login" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Email or Username</label>
+                <div class="relative">
+                    <i data-lucide="mail" class="w-4 h-4 absolute left-3 top-3.5 text-slate-500"></i>
+                    <input type="text" name="identity" required placeholder="owner@business.com" class="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+                <div class="relative">
+                    <i data-lucide="lock" class="w-4 h-4 absolute left-3 top-3.5 text-slate-500"></i>
+                    <input type="password" id="modalLoginPass" name="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-10 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                    <button type="button" onclick="togglePassword('modalLoginPass', 'eyeIconLogin')" class="absolute right-3 top-3 text-slate-500 hover:text-slate-300">
+                        <i id="eyeIconLogin" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Need help accessing?</span>
+                <button type="button" onclick="switchTab('forgot')" class="text-cyan-400 hover:underline">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-medium rounded-lg text-sm shadow-lg shadow-cyan-500/20 transition-all">
+                Access Dashboard
+            </button>
+        </form>
+
+        <!-- 2. REGISTER OWNER FORM -->
+        <form id="modalRegisterForm" action="/register-owner" method="POST" class="space-y-3 hidden">
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Business Name</label>
+                <input type="text" name="business_name" required placeholder="Apex Pharmacy Ltd" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Business Category</label>
+                <select name="business_category" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2 text-sm text-slate-300 focus:outline-none focus:border-cyan-500">
+                    <option value="">Select Category...</option>
+                    <option value="Pharmacy">Pharmacy & Healthcare</option>
+                    <option value="Supermarket">Supermarket & Grocery</option>
+                    <option value="Electronics">Electronics & Hardware</option>
+                    <option value="General">General Merchandise</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Owner Email</label>
+                <input type="email" name="email" required placeholder="owner@domain.com" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+                <div class="relative">
+                    <input type="password" id="modalRegPass" name="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-lg pl-3.5 pr-10 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+                    <button type="button" onclick="togglePassword('modalRegPass', 'eyeIconReg1')" class="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300">
+                        <i id="eyeIconReg1" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Confirm Password</label>
+                <div class="relative">
+                    <input type="password" id="modalRegConfirm" name="confirm_password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-lg pl-3.5 pr-10 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+                    <button type="button" onclick="togglePassword('modalRegConfirm', 'eyeIconReg2')" class="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300">
+                        <i id="eyeIconReg2" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-medium rounded-lg text-sm shadow-lg shadow-cyan-500/20 transition-all mt-2">
+                Create Business Owner Account
+            </button>
+        </form>
+
+        <!-- 3. FORGOT PASSWORD FORM -->
+        <form id="modalForgotForm" action="/forgot-password" method="POST" class="space-y-4 hidden">
+            <div class="text-center mb-2">
+                <i data-lucide="key-round" class="w-8 h-8 text-cyan-400 mx-auto mb-1"></i>
+                <h3 class="text-base font-semibold text-white">Reset Owner Password</h3>
+                <p class="text-xs text-slate-400">Enter your registered email and we'll send a password recovery reset link.</p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Registered Owner Email</label>
+                <input type="email" name="email" required placeholder="owner@domain.com" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium rounded-lg text-sm shadow-lg shadow-cyan-500/20 transition-all">
+                Send Recovery Instructions
+            </button>
+
+            <div class="text-center pt-2">
+                <button type="button" onclick="switchTab('login')" class="text-xs text-slate-400 hover:text-slate-200">
+                    Return to Sign In
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
